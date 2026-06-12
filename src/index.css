@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply bg-slate-950;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-200 antialiased font-sans;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(59,110,245,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(124,58,237,0.08) 0%, transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white font-bold;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+
+  ::-webkit-scrollbar        { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track  { @apply bg-slate-900; }
+  ::-webkit-scrollbar-thumb  { @apply bg-slate-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-600; }
+}
+
+@layer components {
+  /* Brand gradient text */
+  .gradient-text {
+    @apply bg-gradient-brand-h bg-clip-text text-transparent;
+  }
+
+  /* Highlighted result value */
+  .result-value {
+    @apply text-2xl font-black text-brand-300 leading-none tracking-tight;
+  }
+
+  /* Section divider */
+  .section-divider {
+    @apply border-t border-slate-700/60 mt-16 pt-8;
+  }
+
+  /* Glass card */
+  .glass {
+    @apply bg-white/[0.04] border border-white/[0.08] backdrop-blur-sm;
+  }
+
+  /* Monospace block (formulas) */
+  .formula-block {
+    @apply bg-slate-900 border border-slate-700/60 rounded-2xl p-4 font-mono text-sm space-y-1.5;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in  { animation: fadeIn  0.2s ease-in-out; }
+  .animate-slide-up { animation: slideUp 0.3s ease-out; }
+  .animate-pulse-soft { animation: pulseSoft 2s ease-in-out infinite; }
+  .animate-glow     { animation: glow 3s ease-in-out infinite; }
+
+  @keyframes fadeIn    { from { opacity: 0; }                                 to { opacity: 1; } }
+  @keyframes slideUp   { from { opacity: 0; transform: translateY(10px); }    to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulseSoft { 0%, 100% { opacity: 1; }  50% { opacity: 0.6; } }
+  @keyframes glow      { 0%, 100% { opacity: .6; transform: scale(1); }  50% { opacity: 1; transform: scale(1.06); } }
+}
